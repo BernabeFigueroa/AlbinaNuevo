@@ -516,8 +516,8 @@ class CajaView(QWidget):
         self.grid_resumen.addWidget(self.lbl_saldo_efectivo, row, 1)
         row += 1
         
-        # Total Vendido
-        lbl_tot_tit = QLabel("TOTAL VENDIDO")
+        # Total cobrado
+        lbl_tot_tit = QLabel("TOTAL COBRADO")
         lbl_tot_tit.setFont(QFont("Segoe UI", 14, QFont.Weight.Bold))
         lbl_tot_tit.setStyleSheet("color: #7A7067;")
         
@@ -639,12 +639,22 @@ class CajaView(QWidget):
             )
             
         self.lbl_saldo_efectivo.setText(f"$ {resumen.get('total_efectivo_esperado', 0.0):,.2f}")
+        self.lbl_saldo_efectivo.setToolTip(
+            f"Saldo inicial: ${resumen.get('monto_inicial', 0.0):,.2f}\n"
+            f"+ Ventas en efectivo: ${resumen.get('ventas_efectivo', 0.0):,.2f}\n"
+            f"+ Cobros de deuda en efectivo: ${resumen.get('pagos_deuda_efectivo', 0.0):,.2f}\n"
+            f"+ Ingresos manuales: ${resumen.get('ingresos_manuales', 0.0):,.2f}\n"
+            f"- Egresos manuales: ${resumen.get('egresos_manuales', 0.0):,.2f}"
+        )
         self.lbl_total_vendido.setText(f"$ {resumen.get('total_vendido', 0.0):,.2f}")
         self.lbl_total_vendido.setToolTip(
             f"Efectivo: ${resumen.get('ventas_efectivo', 0.0):,.2f}\n"
             f"+ Transferencia: ${resumen.get('ventas_transferencia', 0.0):,.2f}\n"
             f"+ Tarjeta (-35%): ${resumen.get('ventas_tarjeta_descontada', 0.0):,.2f}\n"
-            f"Total Vendido: ${resumen.get('total_vendido', 0.0):,.2f}"
+            f"+ Otras ventas: ${resumen.get('ventas_otros', 0.0):,.2f}\n"
+            f"+ Cobros de deuda en efectivo: ${resumen.get('pagos_deuda_efectivo', 0.0):,.2f}\n"
+            f"+ Cobros de deuda por transferencia: ${resumen.get('pagos_deuda_transferencia', 0.0):,.2f}\n"
+            f"Total cobrado: ${resumen.get('total_vendido', 0.0):,.2f}"
         )
         
         # Cargar tabla de movimientos

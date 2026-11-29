@@ -883,7 +883,7 @@ class ReportesView(QWidget):
                     <td align="right" style="font-size: 15px;">{dif_html}</td>
                 </tr>
                 <tr>
-                    <td style="font-size: 13px; color: #2C2520;"><b>TOTAL VENDIDO:</b></td>
+                    <td style="font-size: 13px; color: #2C2520;"><b>TOTAL COBRADO:</b></td>
                     <td align="right"><b style="color: #2C2520; font-size: 17px;">$ {resumen['total_vendido']:,.2f}</b></td>
                 </tr>
             </table>

@@ -216,7 +216,7 @@ class CajaManager:
             for v in ventas_res.data:
                 total_v = float(v['total'] or 0)
                 mp = v['metodo_pago'].upper()
-                if any(term in mp for term in ['FIADO', 'CTA. CTE', 'CTA CTE', 'CTA_CTE']):
+                if any(term in mp for term in ['FIADO', 'CTA. CTE', 'CTA CTE', 'CTA_CTE', 'CUENTA CORRIENTE']):
                     resumen['ventas_fiadas'] += total_v
                 elif mp == 'MIXTO':
                     resumen['ventas_otros'] += total_v
@@ -282,7 +282,9 @@ class CajaManager:
             resumen['ventas_efectivo'] + 
             resumen['ventas_transferencia'] + 
             resumen['ventas_tarjeta_descontada'] + 
-            resumen['ventas_otros']
+            resumen['ventas_otros'] +
+            resumen['pagos_deuda_efectivo'] +
+            resumen['pagos_deuda_transferencia']
         )
                     
         # 4. Calcular total efectivo esperado
